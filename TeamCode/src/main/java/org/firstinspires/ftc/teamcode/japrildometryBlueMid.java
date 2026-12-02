@@ -46,6 +46,7 @@ public class japrildometryBlueMid extends LinearOpMode {
     private final Pose startPose = pfac.of(125.5, 48, 90);
     private final Pose strafeLeftIntermediate = pfac.of(101.5, 24, 90);
     private Pose aprilPose;
+    private boolean hasPose = false;
 
     private Path driveToShooting() {
 
@@ -138,7 +139,9 @@ public class japrildometryBlueMid extends LinearOpMode {
                     telemetry.addLine(String.format(Locale.US, "PRY %6.1f %6.1f %6.1f  (deg)", detection.ftcPose.pitch, detection.ftcPose.roll, detection.ftcPose.yaw));
                     telemetry.addLine(String.format(Locale.US, "RBE %6.1f %6.1f %6.1f  (inch, deg, deg)", detection.ftcPose.range, detection.ftcPose.bearing, detection.ftcPose.elevation));
 
-                    if (Objects.equals(clusterDet.metadata.name, "BLUE AUDIENCE") && aprilPose != null && !Scheduler.isRunning(johndometryProcedure())) {
+                    telemetry.addLine(Objects.toString(aprilPose));
+
+                    if (Objects.equals(clusterDet.metadata.name, "BLUE SCORING") && aprilPose != null && !Scheduler.isRunning(johndometryProcedure())) {
 
                         /// Old, keep for reference
                         /*aprilPose = new Pose3D(
@@ -163,6 +166,7 @@ public class japrildometryBlueMid extends LinearOpMode {
                                 follower.pose().y() + detection.ftcPose.x - 72 - 36,
                                 follower.pose().heading() + detection.ftcPose.bearing
                         );
+                        hasPose = true;
                         follower.setPose(strafeLeftIntermediate);
                         follower.update();
                         schedule(inOpModeProc());
