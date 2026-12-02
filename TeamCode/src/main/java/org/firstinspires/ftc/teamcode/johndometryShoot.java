@@ -64,7 +64,7 @@ public class johndometryShoot extends LinearOpMode {
         telemetry.addData("Status", "Initialized");
         telemetry.update();
 
-        shoter = hardwareMap.dcMotor.get("shoter");
+       //shoter = hardwareMap.dcMotor.get("shoter");
         intake = hardwareMap.dcMotor.get("intake");
 
         // Initializes the servos
@@ -75,7 +75,7 @@ public class johndometryShoot extends LinearOpMode {
         intake.setDirection(DcMotor.Direction.FORWARD);
 
         Scheduler.reset();
-        //follower = Constants.create(hardwareMap);
+        follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
         follower.update();
 
