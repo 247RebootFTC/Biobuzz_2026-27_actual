@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import android.util.Size;
 
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.CameraCompatibilityManager;
@@ -35,7 +36,7 @@ import com.pedropathing.ivy.Command;
  * This starts at the coordinates (125.5, 48) with a heading of 90 (away from audience)
  * The robot should be directly on the far side of the loading zone from the audience
  */
-
+@Disabled
 @Autonomous
 public class japrildometryBlueMid extends LinearOpMode {
 

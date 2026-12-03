@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-
 import android.util.Size;
 
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -66,10 +65,10 @@ public class japrilTeleOp extends LinearOpMode {
         // Assigns directions to the motors so that they all spin the same direction
         /* the directions that the motors should go as long as the encoders aren't broken
         if they are the front right goes into reverse too
-        frontLeft: reverse
-        frontRight: forward
-        backLeft: forward
-        backRight: reverse
+        frontLeft: forward
+        frontRight: reverse
+        backLeft: reverse
+        backRight: forward
          */
         frontLeft.setDirection(DcMotor.Direction.FORWARD);
         frontRight.setDirection(DcMotor.Direction.REVERSE);
@@ -114,14 +113,14 @@ public class japrilTeleOp extends LinearOpMode {
             XLeft = gamepad1.left_stick_x * orthogonalScale;
             YLeft = gamepad1.left_stick_y * orthogonalScale;
             XRight = gamepad1.right_stick_x * turningScale;
-            YRight = gamepad1.right_stick_y * orthogonalScale;
+            //YRight = gamepad1.right_stick_y * orthogonalScale;
 
             if (gamepad1.right_bumper) {
 
                 XLeft /= 5;
                 YLeft /= 5;
                 XRight /= 5;
-                YRight /= 5;
+                //YRight /= 5;
             }
 
             // This is the mecanum drive mix

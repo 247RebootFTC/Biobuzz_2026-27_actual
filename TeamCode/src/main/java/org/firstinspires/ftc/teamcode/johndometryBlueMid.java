@@ -30,6 +30,7 @@ import com.pedropathing.ivy.Scheduler;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import com.pedropathing.ivy.Command;
 
 /* README:
@@ -50,17 +51,27 @@ public class johndometryBlueMid extends LinearOpMode {
     private final Pose strafeLeftIntermediate2 = pfac.of(89.5, 24, 90);
     private final Pose shootingPose = pfac.of(73.5, 6, 90);
 
+    private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
+    private final Pose parkingPose = pfac.of(125.5, 36, 90);
+
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return curve(startPose, strafeLeftIntermediate, strafeLeftIntermediate2, shootingPose).linear(strafeLeftIntermediate, shootingPose);
+        return through(startPose, strafeLeftIntermediate, strafeLeftIntermediate2, shootingPose).linear(strafeLeftIntermediate, shootingPose);
+    }
+
+    private Path toPark() {
+
+        return through(shootingPose, strafeRightIntermediate, parkingPose).linear(shootingPose, parkingPose);
     }
 
     // 3. PROCEDURE: Groups paths sequentially (Forward -> Pause -> Strafe)
     private Command johndometryProcedure() {
 
         return sequential(
-                follow(follower, driveToShooting())
+                follow(follower, driveToShooting()),
+                waitMs(1000), // Pretend this is shooting
+                follow(follower, toPark())
         );
     }
 
