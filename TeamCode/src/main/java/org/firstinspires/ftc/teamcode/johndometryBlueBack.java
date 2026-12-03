@@ -46,8 +46,8 @@ public class johndometryBlueBack extends LinearOpMode {
     private final PoseFactory pfac = PoseFactory.degrees();
 
     // 1. COORDINATES: X is forward/backward, Y is left/right
-    private final Pose startPose = pfac.of(125.5, 125.5, 90);
-    private final Pose backwardsIntermediate = pfac.of(101.5, 36, 90);
+    private final Pose startPose = pfac.of(101.5, 125.5, 90);
+    private final Pose backwardsIntermediate1 = pfac.of(101.5, 36, 90);
     private final Pose shootingPose = pfac.of(73.5, 6, 90);
 
     private final Pose strafeRightIntermediate = pfac.of(101.5, 24, 90);
@@ -56,7 +56,7 @@ public class johndometryBlueBack extends LinearOpMode {
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return through(startPose, backwardsIntermediate, shootingPose).linear(startPose, shootingPose);
+        return through(startPose, backwardsIntermediate1, shootingPose).linear(startPose, shootingPose);
     }
 
     private Path toPark() {
