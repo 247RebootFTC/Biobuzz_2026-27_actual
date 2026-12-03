@@ -165,7 +165,7 @@ public class newTeleOp extends LinearOpMode {
 
                 shoter.setPower(-1.0);
             }else if(gamepad2.x) {
-                shoter.setPower(-.5);
+                shoter.setPower(0.7);
             }else if (gamepad2.right_bumper){
                 shoter.setPower(1.0);
             } else {
