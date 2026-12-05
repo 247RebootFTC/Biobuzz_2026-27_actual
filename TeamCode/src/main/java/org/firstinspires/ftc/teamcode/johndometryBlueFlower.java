@@ -44,6 +44,7 @@ public class johndometryBlueFlower extends LinearOpMode {
 
     // 1. COORDINATES: X is forward/backward, Y is left/right
     private final Pose startPose = pfac.of(125.5, 98, 90);
+    private final Pose backwardsIntermediate0 = pfac.of(120.5, 98, 90);
     private final Pose backwardsIntermediate1 = pfac.of(115.5, 98, 90);
     private final Pose backwardsIntermediate2 = pfac.of(101.5, 36, 90);
     private final Pose backwardsIntermediate3 = pfac.of(87.5, 16, 90);
@@ -55,21 +56,32 @@ public class johndometryBlueFlower extends LinearOpMode {
     // 2. PATH METHODS: Defining each single movement step cleanly
     private Path driveToShooting() {
 
-        return through(startPose, backwardsIntermediate1, backwardsIntermediate2, backwardsIntermediate3, shootingPose).linear(startPose, shootingPose);
+        return through(
+            startPose,
+            backwardsIntermediate0,
+            backwardsIntermediate1,
+            backwardsIntermediate2,
+            backwardsIntermediate3,
+            shootingPose)
+        .linear(startPose, shootingPose);
     }
 
     private Path toPark() {
 
-        return through(shootingPose, strafeRightIntermediate, parkingPose).linear(shootingPose, parkingPose);
+        return through(
+            shootingPose,
+            strafeRightIntermediate,
+            parkingPose)
+        .linear(shootingPose, parkingPose);
     }
 
     // 3. PROCEDURE: Groups paths sequentially (Forward -> Pause -> Strafe)
     private Command johndometryProcedure() {
 
         return sequential(
-                follow(follower, driveToShooting()),
-                waitMs(1000), // Pretend this is shooting
-                follow(follower, toPark())
+            follow(follower, driveToShooting()),
+            waitMs(1000), // Pretend this is shooting
+            follow(follower, toPark())
         );
     }
 

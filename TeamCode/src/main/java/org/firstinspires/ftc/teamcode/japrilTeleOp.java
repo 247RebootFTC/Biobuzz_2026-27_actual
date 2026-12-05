@@ -33,7 +33,7 @@ public class japrilTeleOp extends LinearOpMode {
     double XLeft;
     double YLeft;
     double XRight;
-    double YRight;
+    //double YRight;
 
     // Joystick sensitivity variables.  Linearly changes the speed the motors move.
     // orthogonalScale is speed of forwards, backwards, and strafing movement.
