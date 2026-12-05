@@ -12,8 +12,6 @@ import org.firstinspires.ftc.vision.apriltag.AprilTagProcessor;
 
 import java.util.List;
 
-///I made this comment in Neovim btw
-
 @TeleOp
 public class newTeleOp extends LinearOpMode {
 
@@ -162,7 +160,7 @@ public class newTeleOp extends LinearOpMode {
                 shoter.setPower(0.75);
             }else if(gamepad2.y) {
 
-                shoter.setPower(0.6);
+                shoter.setPower(0.5);
             }else if(gamepad2.x) {
                 shoter.setPower(0.65);
             }else if (gamepad2.right_bumper){
