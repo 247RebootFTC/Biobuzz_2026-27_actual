@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.hardware.camera.WebcamName;
 import org.firstinspires.ftc.vision.VisionPortal;
@@ -163,16 +162,15 @@ public class newTeleOp extends LinearOpMode {
                 shoter.setPower(0.75);
             }else if(gamepad2.y) {
 
-                shoter.setPower(-1.0);
+                shoter.setPower(0.6);
             }else if(gamepad2.x) {
-                shoter.setPower(0.7);
+                shoter.setPower(0.65);
             }else if (gamepad2.right_bumper){
                 shoter.setPower(1.0);
             } else {
 
                 shoter.setPower(0);
             }
-
 
             // If the Gunner presses LT, the intake goes
             // If the Gunner presses LB, the intake goes backwards
@@ -204,9 +202,6 @@ public class newTeleOp extends LinearOpMode {
                 ramp.setPosition(0.3);
             }*/
 
-            double axial   = -gamepad1.left_stick_y;
-            double lateral =  gamepad1.right_stick_x;
-            double yaw     =  gamepad1.left_stick_x;
             // Apply power to your drive motors here...
 
             // --- APRILTAG PROCESSING IN LOOP ---
